@@ -1,0 +1,3 @@
+import { useApp, mediaKey } from '../context/AppContext';
+function RatingControl({ movie, compact=false }) { const { ratings,setRating }=useApp(); const currentRating=ratings[mediaKey(movie)]||0; return <div className={`rating-control ${compact?'compact':''}`}><span className="rating-label">Your rating</span><div className="rating-stars">{[1,2,3,4,5].map(star=><button key={star} type="button" className={currentRating>=star*2?'rating-star selected':'rating-star'} onClick={()=>setRating(movie,star*2)} aria-label={`${star*2} out of 10`}>★</button>)}</div><strong>{currentRating?`${currentRating}/10`:'Not rated'}</strong></div>; }
+export default RatingControl;
